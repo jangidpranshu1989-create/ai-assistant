@@ -1,61 +1,41 @@
-# 🤖 **NOVA AI - Your Personal AI Assistant**
+# NOVA AI Assistant
 
-> *"The most powerful open-source AI assistant for Android - Zero cost, full privacy"*
+A personal AI assistant that runs on an Android phone through Termux. NOVA has a web chat UI with accounts and history, and a lightweight Android launcher app that opens it. It answers questions, opens apps and websites, and runs quick utilities like weather, crypto prices and maths.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
-[![Downloads](https://img.shields.io/badge/Downloads-10K+-green.svg)]()
-[![Stars](https://img.shields.io/badge/Stars-500+-gold.svg)]()
-[![Termux](https://img.shields.io/badge/Termux-Ready-black.svg)](https://termux.com/)
+## Features
 
-<p align="center">
-  <img src="https://via.placeholder.com/800x400/6366F1/FFFFFF?text=NOVA+AI+Assistant" alt="NOVA AI Banner">
-</p>
+- **Chat assistant** with conversations, message history and favourite commands
+- **Device actions through Termux:** open apps and websites and run system commands
+- **Built-in tools:** weather, crypto prices, a maths evaluator, facts and translations
+- **Accounts:** register, log in and log out with session tokens, a profile and settings (appearance, notifications, privacy)
+- **File browser** for the assistant's working folder
+- **Android launcher app** (`MainActivity.java`) built without Gradle using `build_apk.sh`
 
----
+## Tech stack
 
-## 🌟 **Why NOVA AI?**
+Python 3, Flask, flask-cors, SQLite and python-dotenv. The Android launcher is written in Java and built with `aapt`, `dx` and `apksigner` on device.
 
-### 🤔 The Problem
-- You switch between 10 apps daily
-- Google Assistant needs internet always
-- No single assistant for apps + search + knowledge
-- Privacy concerns with cloud assistants
+## Project structure
 
-### 💡 Our Solution
-**NOVA AI** runs locally on your Android phone via Termux - 
-**No data leaves your device, works offline, opens apps, answers questions, searches anything!**
+| File | Purpose |
+| --- | --- |
+| `app.py` | Main Flask app: auth, chat, conversations, favourites, settings and files API |
+| `assistant_web.py`, `agent_web.py`, `web_agent.py` | Earlier and alternative assistant and agent UIs |
+| `upgrade_to_cloud.py` | Helper that moves the assistant to a cloud LLM backend |
+| `MainActivity.java`, `AndroidManifest.xml`, `build_apk.sh` | Android launcher app |
 
----
+## API
 
-## ⚡ **What Can NOVA AI Do?**
+`POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/user`, `PUT /api/profile/update`, `GET|PUT /api/settings`, `POST /api/chat/send`, `GET /api/conversations`, `GET /api/conversations/<id>/messages`, `GET /api/favorites`, `POST /api/favorites/add`, `GET /api/files`
 
-| Category | Features |
-|----------|----------|
-| 🎙️ **Voice Agent** | Speak naturally - "Open YouTube and search AI" |
-| 📱 **App Launcher** | Opens any app instantly (YouTube, WhatsApp, Spotify...) |
-| 🧠 **AI Brain** | Weather, Crypto, Math, Facts, Translations |
-| 🌍 **Browser** | Opens any website directly |
-| 📸 **Camera** | Takes photos via voice command |
-| 💻 **Coding** | Debug code, explain errors, suggest fixes |
-| 📚 **Study** | Answer any question, explain concepts |
-| ⚡ **System** | WiFi, Bluetooth, Brightness, Flashlight control |
-| 💾 **Memory** | Remembers your conversations |
-| ⭐ **Favorites** | Save frequent commands |
-
----
-
-## 🎬 **See It In Action**
+## Run in Termux
 
 ```bash
-You: "Open YouTube and search AI tutorials"
-🤖 NOVA: ✅ Opened YouTube, searching AI tutorials
+pkg install python git
+git clone https://github.com/jangidpranshu1989-create/ai-assistant.git
+cd ai-assistant
+pip install flask flask-cors python-dotenv
+python app.py          # open the printed localhost URL in your browser
+```
 
-You: "Weather in Mumbai"
-🤖 NOVA: 🌤️ Mumbai: Clear sky, 32°C
-
-You: "Price of Bitcoin"
-🤖 NOVA: 💰 Bitcoin: $97,450
-
-You: "2 + 2 * 10"
-🤖 NOVA: 📐 22
+Optional: run `bash build_apk.sh` to build the launcher APK on the device.
